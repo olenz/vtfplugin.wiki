@@ -38,7 +38,7 @@ Atom lines define atoms and their properties.
 ### Syntax
 `[a[tom]] <aid-specifier>[, <aid-specifier>...] [<options>...]`
 
-**Options**:
+### Options
 
 * `n[ame] <char[16]>`: atom name 
 * `t[ype] <char[16]>`: atom type
@@ -58,11 +58,12 @@ Atom lines define atoms and their properties.
 ### Description
 * The line starts with an *aid-specifier* or the keyword `a[tom]`.
 * An aid-specifier specifies, which atoms the line refers to:
-** <tt>default</tt> refers to the default atom that is used as a template for new atoms.
-** A single atom id specifies a single atom.
-** A range specifier <tt>''from'':''to''</tt> denotes a range of atoms.
-** Whenever an atom id is used that is greater than the greatest atom id so far, all atoms up to this new greatest id are made copies of the default atom.
-** The options can be used to specify the different properties of the atoms.
+  * `default` refers to the default atom that is used as a template for new atoms.
+  * A single atom id specifies a single atom.
+  * A range specifier `<from>:<to>` denotes a range of atoms.
+  * Whenever an atom id is used that is greater than the greatest atom id so far, all atoms up to this new greatest id are made copies of the default atom.
+  * The options can be used to specify the different properties of the atoms.
+  * You can have more than a single atom line to define the properties of an atom. The final properties of an atom are a combination of the properties given on all atom lines.
 
 ## Bond lines
 Bond lines define bonds between atoms.
