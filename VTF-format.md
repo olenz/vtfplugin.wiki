@@ -2,6 +2,8 @@ The VTF trajectory/structure/coordinate format was designed for people using the
 
 The format is used by the coarse-grained simulation package [[ESPResSo|http://espressowiki.mpip-mainz.mpg.de/wiki/index.php/Main_Page]].
 
+**An example VTF file can be found [[here|Example VTF file]].**
+
 # Basic file format
 * The basic unit of a file is a *line*.
 * A *block* consists of an arbitrary number of lines, up to a line starting a new block.
@@ -12,66 +14,6 @@ The format is used by the coarse-grained simulation package [[ESPResSo|http://es
 * Lines ending with the character `\` are continuation lines, i.e. the line is concatenated with the next line to form a single line.
 * Comment lines starting with `#` and lines containing only whitespace characters are ignored.
 * Leading whitespace characters in a line are ignored.
-
-## Full example
-For those that prefer to learn by example, you can find a full example file below.
-
-    ##############################
-    # EXAMPLE VTF TRAJECTORY FILE
-    ##############################
-    # STRUCTURE BLOCK
-    # define the default atom
-    atom default    radius 0.8 name H
-    # define atoms 0, 2 and 4; atoms 1 and 3 will be filled with the default
-    atom 0,2,4      radius 1.0 name N
-    # define atoms 6 to 10
-    atom 6:10       radius 0.5 name O
-    
-    # make a cyclic ring of atoms 0 to 5
-    bond 0:5,0::5
-    # make a chain of atoms 6 to 10 
-    bond 6::10
-    
-    # TIMESTEP BLOCKS
-    # start a new timestep (ordered by default)
-    timestep
-    # set the unitcell
-    pbc 10.0 10.0 10.0
-    # now define the coordinates
-    4.0 7.0 5.0
-    6.0 7.0 5.0
-    7.0 5.0 5.0
-    6.0 3.0 5.0
-    4.0 3.0 5.0
-    3.0 5.0 5.0
-    5.0 5.0 1.0
-    5.0 5.0 3.0
-    5.0 5.0 5.0
-    5.0 5.0 7.0
-    5.0 5.0 9.0
-    
-    # start another timestep
-    timestep
-    6.0 7.0 5.0
-    7.0 5.0 5.0
-    6.0 3.0 5.0
-    4.0 3.0 5.0
-    3.0 5.0 5.0
-    4.0 7.0 5.0
-    5.0 5.0 1.5
-    5.0 5.0 3.5
-    5.0 5.0 5.5
-    5.0 5.0 7.5
-    5.0 5.0 9.5
-    
-    # now start an indexed timestep
-    timestep indexed
-    pbc 11.0 11.0 11.0
-    6 5.0 5.0 1.0
-    7 5.0 5.0 3.0
-    8 5.0 5.0 5.0
-    9 5.0 5.0 7.0
-    10 5.0 5.0 9.0
 
 # Structure blocks
 
