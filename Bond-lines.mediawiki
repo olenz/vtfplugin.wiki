@@ -2,6 +2,7 @@
 Bond lines define bonds between atoms.
 
 == Example ==
+
  # Specify a ring of 6 atoms
  bond 0::5,5:0
 
