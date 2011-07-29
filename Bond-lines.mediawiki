@@ -1,5 +1,5 @@
 == Bond lines ==
-Bond lines define bonds between atoms.
+Bond lines define bonds between atoms. They can occur in a structure block in the [[VTF format]].
 
 == Example ==
 
