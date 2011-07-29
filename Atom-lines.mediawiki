@@ -1,4 +1,4 @@
-Atom lines define atoms and their properties. They can occur in a structure block in the [VTF format].
+Atom lines define atoms and their properties. They can occur in a structure block in the [[VTF format]].
 
 == Examples ==
 
