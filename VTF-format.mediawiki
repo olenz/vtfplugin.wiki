@@ -18,7 +18,7 @@ The format is used by the coarse-grained simulation package [[ESPResSo|http://es
 
 == Structure blocks ==
 
-Structure blocks describe the structure of a simulated system, i.e. the characteristics of the atoms, the bonds, and the unitcell size. Structure blocks consist of [[Atom lines]], [[Bond lines]] and [[Unitcell lines]]. The type of each line is identified by the first non-whitespace character.
+Structure blocks describe the structure of a simulated system, i.e. the characteristics of the atoms, the bonds, and the unitcell size. Structure blocks consist of ''Atom lines'', ''Bond lines'' and ''Unitcell lines''. The type of each line is identified by the first non-whitespace character.
 
 === Atom lines ===
 Atom lines define atoms and their properties.
