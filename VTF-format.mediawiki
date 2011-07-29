@@ -1,0 +1,102 @@
+The VTF trajectory/structure/coordinate format was designed for people using their own hand-written simulation codes and coarse-grained simulations that want to visualize their simulations using [http://www.ks.uiuc.edu/Research/vmd/ VMD]. In VTF, VSF and VCF files, it is possible to specify all properties that are used by the VMD viewer.
+
+The format is used by the coarse-grained simulation package [[ESPResSo|http://espressowiki.mpip-mainz.mpg.de/wiki/index.php/Main_Page]].
+
+''An example VTF file can be found [[Example VTF file|here]].''
+
+== Basic file format ==
+
+* The basic unit of a file is a ''line''.
+* A ''block'' consists of an arbitrary number of lines, up to a line starting a new block.
+* Files consist of ''structure blocks'' and ''timestep/coordinate blocks''.
+* VSF ('''V'''TF '''S'''ructure '''F'''ormat) files only contain a structure block.
+* VCF ('''V'''TF '''C'''oordinate '''F'''ormat) files only contain timestep/coordinate blocks.
+* VTF ('''V'''TF '''T'''rajectory '''F'''ormat) files start with a structure block and contain an arbitrary number of timestep blocks afterwards.
+* Lines ending with the character `\` are continuation lines, i.e. the line is concatenated with the next line to form a single line.
+* Comment lines starting with `#` and lines containing only whitespace characters are ignored.
+* Leading whitespace characters in a line are ignored.
+
+== Structure blocks ==
+
+Structure blocks describe the structure of a simulated system, i.e. the characteristics of the atoms, the bonds, and the unitcell size. Structure blocks consist of [[Atom lines]], [[Bond lines]] and [[Unitcell lines]]. The type of each line is identified by the first non-whitespace character.
+
+=== Atom lines ===
+Atom lines define atoms and their properties.
+
+==== Examples ====
+
+ # Specify 4 coarse-grained lipids with 7 beads each
+ atom 0,7,14,21 name HEAD resname LIPID radius 1.1
+ atom 1:2,8:13,15:20,22:27 name TAIL resname LIPID radius 1.0
+ atom 0:6 resid 0 segid UPPER
+ atom 7:13 resid 1 segid UPPER
+ # in fact, 'a' is enough to identify an atom line
+ a 14:20 resid 2 segid LOWER
+ # or even no keyword at all
+ 21:27 resid 3 segid LOWER
+
+==== Syntax ====
+<code>[a[tom]] <aid-specifier>[, <aid-specifier>...] [<options>...]</code>
+
+==== Options ====
+
+* <code>n[ame] <char[16]></code>: atom name 
+* <code>t[ype] <char[16]></code>: atom type
+* <code>resid <int></code>: residue id
+* <code>res[name] <char[8]></code>: residue name
+* <code>r[adius] <float></code>: VDW radius
+* <code>s[egid] <char[8]></code>: segment id
+* <code>c[hain] <char[2]></code>: chain id
+* <code>charge|q <float></code>: charge
+* <code>a[tomicnumber] <int></code>: atomic number
+* <code>altloc <char[2]></code>: PDB alternative location
+* <code>i[nsertion] <char[2]></code>: PDB insertion
+* <code>o[ccupancy] <float></code>: occupancy
+* <code>b[factor] <float></code>: b-factor
+* <code>m[ass] <float></code>: mass
+
+==== Description ====
+* The line starts with an ''aid-specifier'' or the keyword <code>a[tom]</code>.
+* An aid-specifier specifies, which atoms the line refers to:
+** <code>default</code> refers to the default atom that is used as a template for new atoms.
+** A single atom id specifies a single atom.
+** A range specifier <code><from>:<to></code> denotes a range of atoms.
+** Whenever an atom id is used that is greater than the greatest atom id so far, all atoms up to this new greatest id are made copies of the default atom.
+** The options can be used to specify the different properties of the atoms.
+** You can have more than a single atom line to define the properties of an atom. The final properties of an atom are a combination of the properties given on all atom lines.
+
+
+
+== Timestep/coordinate blocks ==
+
+Timestep/coordinate blocks describe the positions of the atoms in a simulated system, as well as the size of the unitcell in a given timestep in a simulation where the unitcell size changes. A timestep/coordinate block starts with a [[Timestep line]]. The following lines are either [[Unitcell lines]] (as in the structure block) or [[Coordinate definition lines]] in ''ordered'' or ''indexed'' format. If the unitcell data or the coordinates of some of the atoms are not specified in a timestep, they are taken from the previous timestep, if accessible.
+
+=== Coordinate definition lines ===
+
+Coordinate definition lines define the coordinates of a single atom in the system.
+
+==== Example ====
+
+  timestep ordered
+  4.0 7.0 5.0
+  6.0 7.0 5.0
+  7.0 5.0 5.0
+  6.0 3.0 5.0
+  4.0 3.0 5.0
+  3.0 5.0 5.0
+   
+  timestep indexed
+  0 5.0 7.0 5.0
+
+==== Syntax (ordered) ====
+<code><x> <y> <z></code>
+
+==== Syntax (indexed) ====
+<code><aid> <x> <y> <z></code>
+
+==== Description ====
+* In ordered format, the lines are associated with ascending atom ids.
+* In indexed format, the coordinates ''x'', ''y'' and ''z'' are associated to the atom id ''aid''.
+* The first timestep in a multi-timestep file should be an ordered timestep, so that all atoms are defined.
+* The timestep in a single-timestep file should be an ordered timestep, so that all atoms are defined.
+* The rest of the line that does not specify the coordinates and aid will be ignored. 
