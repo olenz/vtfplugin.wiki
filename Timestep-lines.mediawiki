@@ -12,11 +12,11 @@ A timestep line defines the beginning of a new timestep block in the [[VTF forma
 
 == Example ==
 
- # several variants
- timestep
- coordinates
- timestep indexed
- ordered
- # very short
- t i
+  # several variants
+  timestep
+  coordinates
+  timestep indexed
+  ordered
+  # very short
+  t i
 
