@@ -43,7 +43,7 @@ Atom lines define atoms and their properties.
 * `n[ame] <char[16]>`: atom name 
 * `t[ype] <char[16]>`: atom type
 * `resid <int>`: residue id
-* `res[name] <char[8]>: residue name
+* `res[name] <char[8]>`: residue name
 * `r[adius] <float>`: VDW radius
 * `s[egid] <char[8]>`: segment id
 * `c[hain] <char[2]>`: chain id
