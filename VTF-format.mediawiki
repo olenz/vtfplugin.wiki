@@ -102,7 +102,31 @@ Unitcell lines define the size of the unitcell (or periodic boundary conditions)
 
 == Timestep/coordinate blocks ==
 
-Timestep/coordinate blocks describe the positions of the atoms in a simulated system, as well as the size of the unitcell in a given timestep in a simulation where the unitcell size changes. A timestep/coordinate block starts with a [[Timestep line]]. The following lines are either [[Unitcell lines]] (as in the structure block) or [[Coordinate definition lines]] in ''ordered'' or ''indexed'' format. If the unitcell data or the coordinates of some of the atoms are not specified in a timestep, they are taken from the previous timestep, if accessible.
+Timestep/coordinate blocks describe the positions of the atoms in a simulated system, as well as the size of the unitcell in a given timestep in a simulation where the unitcell size changes. A timestep/coordinate block starts with a ''Timestep line''. The following lines are either ''Unitcell lines'' (as in the structure block) or ''Coordinate definition lines'' in ''ordered'' or ''indexed'' format. If the unitcell data or the coordinates of some of the atoms are not specified in a timestep, they are taken from the previous timestep, if accessible.
+
+=== Timestep lines ===
+
+A timestep line defines the beginning of a new timestep block in the [[VTF format]], and it defines the format of the coordinate definition lines in the block.
+
+==== Syntax ====
+
+<code>t[imestep]|c[oordinates] [i[ndexed]|o[rdered]]|i[ndexed]|o[rdered]</code>
+
+==== Description ====
+* The line starts with one of the keywords <code>t[imestep]</code>, <code>c[oordinates]</code>, <code>i[ndexed]</code> or <code>o[rdered]</code>.
+* The keyword <code>o[rdered]</code> specifies that the following coordinate definition lines are in ordered format.
+* The keyword <code>i[ndexed]</code> specifies that the following coordinate definition lines are in indexed format.
+* If no corresponding keyword is found, the following coordinate definition lines are assumed to be in ordered format.
+
+==== Example ====
+
+  # several variants
+  timestep
+  coordinates
+  timestep indexed
+  ordered
+  # very short
+  t i
 
 === Coordinate definition lines ===
 
