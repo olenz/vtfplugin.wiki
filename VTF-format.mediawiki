@@ -62,8 +62,8 @@ Atom lines define atoms and their properties.
 ** A single atom id specifies a single atom.
 ** A range specifier <code><from>:<to></code> denotes a range of atoms.
 ** Whenever an atom id is used that is greater than the greatest atom id so far, all atoms up to this new greatest id are made copies of the default atom.
-** The options can be used to specify the different properties of the atoms.
-** You can have more than a single atom line to define the properties of an atom. The final properties of an atom are a combination of the properties given on all atom lines.
+* The options can be used to specify the different properties of the atoms.
+* You can have more than a single atom line to define the properties of an atom. The final properties of an atom are a combination of the properties given on all atom lines.
 
 === Bond lines ===
 Bond lines define bonds between atoms. They can occur in a structure block in the [[VTF format]].
