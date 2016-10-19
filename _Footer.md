@@ -1,0 +1,1 @@
+Everything in this wiki is public domain.
