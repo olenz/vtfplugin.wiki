@@ -9,7 +9,7 @@ The format is used by the coarse-grained simulation package [[ESPResSo|http://es
 * The basic unit of a file is a ''line''.
 * A ''block'' consists of an arbitrary number of lines, up to a line starting a new block.
 * Files consist of ''structure blocks'' and ''timestep/coordinate blocks''.
-* VSF ('''V'''TF '''S'''ructure '''F'''ormat) files only contain a structure block.
+* VSF ('''V'''TF '''S'''tructure '''F'''ormat) files only contain a structure block.
 * VCF ('''V'''TF '''C'''oordinate '''F'''ormat) files only contain timestep/coordinate blocks.
 * VTF ('''V'''TF '''T'''rajectory '''F'''ormat) files start with a structure block and contain an arbitrary number of timestep blocks afterwards.
 * Lines ending with the character `\` are continuation lines, i.e. the line is concatenated with the next line to form a single line.
