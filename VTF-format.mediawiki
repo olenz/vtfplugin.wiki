@@ -1,6 +1,6 @@
 The VTF trajectory/structure/coordinate format was designed for people using their own hand-written simulation codes and coarse-grained simulations that want to visualize their simulations using [http://www.ks.uiuc.edu/Research/vmd/ VMD]. In VTF, VSF and VCF files, it is possible to specify all properties that are used by the VMD viewer.
 
-The format is used by the coarse-grained simulation package [[ESPResSo|http://espressowiki.mpip-mainz.mpg.de/wiki/index.php/Main_Page]].
+The format is used by the coarse-grained simulation packages [[ESPResSo|http://espressomd.org]] and [[Molsim|https://github.com/joakimstenhammar/molsim]].
 
 ''An example VTF file can be found [[Example VTF file|here]].''
 
